@@ -1,0 +1,11 @@
+.home-container {
+  text-align: center;
+  margin-top: 50px;
+}
+
+a {
+  margin: 0 10px;
+  font-weight: bold;
+  color: teal;
+  text-decoration: none;
+}

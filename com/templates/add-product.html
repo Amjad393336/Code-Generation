@@ -1,0 +1,10 @@
+<h2>Add New Product</h2>
+
+<form (ngSubmit)="addProduct()" #form="ngForm">
+  <input [(ngModel)]="name" name="name" placeholder="Name" required />
+  <input [(ngModel)]="image" name="image" placeholder="Image URL" required />
+  <textarea [(ngModel)]="description" name="description" placeholder="Description"></textarea>
+  <input type="number" [(ngModel)]="price" name="price" placeholder="Price" required />
+  <input [(ngModel)]="category" name="category" placeholder="Category" />
+  <button type="submit">Add Product</button>
+</form>

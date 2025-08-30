@@ -1,0 +1,10 @@
+.product-details-container {
+  max-width: 500px;
+  margin: auto;
+  text-align: center;
+}
+img {
+  width: 200px;
+  height: auto;
+  margin: 20px 0;
+}

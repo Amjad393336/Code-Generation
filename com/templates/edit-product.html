@@ -1,0 +1,11 @@
+<div *ngIf="editedProduct">
+  <h2>Edit Product</h2>
+  <form (ngSubmit)="save()" #form="ngForm">
+    <input [(ngModel)]="editedProduct.name" name="name" required />
+    <input [(ngModel)]="editedProduct.image" name="image" required />
+    <textarea [(ngModel)]="editedProduct.description" name="description"></textarea>
+    <input type="number" [(ngModel)]="editedProduct.price" name="price" required />
+    <input [(ngModel)]="editedProduct.category" name="category" />
+    <button type="submit">Save</button>
+  </form>
+</div>

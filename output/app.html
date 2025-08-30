@@ -1,0 +1,30 @@
+<!DOCTYPE html><html><head><meta charset='UTF-8'><title>منتجاتي</title><link rel='stylesheet' href='style.css'></head><body><nav><button onclick="showView('home')">الرئيسية</button><button onclick="showView('add-product')">إضافة منتج</button><button onclick="showView('product-list')">عرض المنتجات</button></nav><div id='view-container'><div id='home' style='display:none'><h2>Welcome to the Product App</h2>
+<p>Use the menu to navigate.</p>
+</div><div id='add-product' style='display:none'><h2>Add New Product</h2>
+
+<form (ngSubmit)="addProduct()" #form="ngForm">
+  <input [(ngModel)]="name" name="name" placeholder="Name" required />
+  <input [(ngModel)]="image" name="image" placeholder="Image URL" required />
+  <textarea [(ngModel)]="description" name="description" placeholder="Description"></textarea>
+  <input type="number" [(ngModel)]="price" name="price" placeholder="Price" required />
+  <input [(ngModel)]="category" name="category" placeholder="Category" />
+  <button type="submit">Add Product</button>
+</form>
+</div><div id='product-list' style='display:none'><h2>Product List</h2>
+<div *ngIf="products.length === 0">No products available.</div>
+<div *ngFor="let product of products" class="product-card">
+  <h3>{{ product.name }}</h3>
+<img [src]="product.image" width="200" />
+  <p>{{ product.description }}</p>
+  <button (click)="viewDetails(product)">Details</button>
+  <button (click)="editProduct(product)">Edit</button>
+  <button (click)="deleteProduct(product.id)">Delete</button>
+</div>
+</div><div id='product-details' style='display:none'><div *ngIf="product">
+  <h2>{{ product.name }}</h2>
+<img [src]="product.image" width="200"  />
+  <p>{{ product.description }}</p>
+  <p>Price: {{ product.price }}$</p>
+  <p>Category: {{ product.category }}</p>
+</div>
+</div></div><script>function showView(viewId) {document.querySelectorAll('#view-container > div').forEach(div => div.style.display = 'none');document.getElementById(viewId).style.display = 'block';}showView('home');</script></body></html>
